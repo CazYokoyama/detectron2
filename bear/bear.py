@@ -92,9 +92,9 @@ def main() -> None:
             print("scores: ", instances.scores)
             print("pred_classes: ", instances.pred_classes)
             pred_classes = instances.pred_classes
-            index = pred_classes[0]
             object_list = demo.metadata.get("thing_classes", None)
-            object = object_list[index]
+            for index in pred_classes:
+                object = object_list[index]
             print("object: ", object)
 
             if args.output:
