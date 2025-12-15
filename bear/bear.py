@@ -37,7 +37,7 @@ def setup_cfg(args):
 
 
 def get_parser():
-    parser = argparse.ArgumentParser(description="Detectron2 demo for builtin configs")
+    parser = argparse.ArgumentParser(description="Detectron2 bear for builtin configs")
     parser.add_argument(
         "--config-file",
         default="configs/quick_schedules/mask_rcnn_R_50_FPN_inference_acc_test.yaml",
@@ -77,7 +77,7 @@ def main() -> None:
 
     cfg = setup_cfg(args)
 
-    demo = VisualizationDemo(cfg)
+    bear = VisualizationDemo(cfg)
 
     if args.input:
         if len(args.input) == 1:
@@ -87,8 +87,8 @@ def main() -> None:
             # use PIL, to be consistent with evaluation
             img = read_image(path, format="BGR")
             start_time = time.time()
-            predictions, visualized_output = demo.run_on_image(img)
-            object_list = demo.metadata.get("thing_classes", None)
+            predictions, visualized_output = bear.run_on_image(img)
+            object_list = bear.metadata.get("thing_classes", None)
             for index in predictions["instances"].pred_classes:
                 object = object_list[index]
             print("object: ", object)
