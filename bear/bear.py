@@ -12,7 +12,6 @@ import tqdm
 
 from detectron2.config import get_cfg
 from detectron2.data.detection_utils import read_image
-from detectron2.utils.logger import setup_logger
 
 from demo.predictor import VisualizationDemo
 
@@ -75,9 +74,6 @@ def get_parser():
 def main() -> None:
     mp.set_start_method("spawn", force=True)
     args = get_parser().parse_args()
-    setup_logger(name="fvcore")
-    logger = setup_logger()
-    logger.info("Arguments: " + str(args))
 
     cfg = setup_cfg(args)
 
@@ -100,17 +96,6 @@ def main() -> None:
             object_list = demo.metadata.get("thing_classes", None)
             object = object_list[index]
             print("object: ", object)
-            logger.info(
-                "{}: {} in {:.2f}s".format(
-                    path,
-                    (
-                        "detected {} instances".format(len(predictions["instances"]))
-                        if "instances" in predictions
-                        else "finished"
-                    ),
-                    time.time() - start_time,
-                )
-            )
 
             if args.output:
                 if os.path.isdir(args.output):
