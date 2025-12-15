@@ -92,6 +92,14 @@ def main() -> None:
             img = read_image(path, format="BGR")
             start_time = time.time()
             predictions, visualized_output = demo.run_on_image(img)
+            instances = predictions["instances"]
+            print("scores: ", instances.scores)
+            print("pred_classes: ", instances.pred_classes)
+            pred_classes = instances.pred_classes
+            index = pred_classes[0]
+            object_list = demo.metadata.get("thing_classes", None)
+            object = object_list[index]
+            print("object: ", object)
             logger.info(
                 "{}: {} in {:.2f}s".format(
                     path,
