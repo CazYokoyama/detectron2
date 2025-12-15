@@ -87,7 +87,7 @@ def main() -> None:
             object_list = bear.metadata.get("thing_classes", None)
             for index in predictions["instances"].pred_classes:
                 object = object_list[index]
-            print("object: ", object)
+            print("found: ", object)
 
             if args.output:
                 if os.path.isdir(args.output):
