@@ -7,7 +7,6 @@ import os
 import tempfile
 import time
 import warnings
-import cv2
 import tqdm
 
 from detectron2.config import get_cfg
@@ -87,21 +86,21 @@ def main() -> None:
             object_list = bear.metadata.get("thing_classes", None)
             for index in predictions["instances"].pred_classes:
                 object = object_list[index]
-            print("found: ", object)
-
-            if args.output:
-                if os.path.isdir(args.output):
-                    assert os.path.isdir(args.output), args.output
-                    out_filename = os.path.join(args.output, os.path.basename(path))
+                print("found: ", object)
+                if object == "bear":
+                    break
+            if object == "bear":
+                print("found: ", object)
+                if args.output:
+                    if os.path.isdir(args.output):
+                        assert os.path.isdir(args.output), args.output
+                        out_filename = os.path.join(args.output, os.path.basename(path))
+                    else:
+                        assert len(args.input) == 1, "Please specify a directory with args.output"
+                        out_filename = args.output
+                        visualized_output.save(out_filename)
                 else:
-                    assert len(args.input) == 1, "Please specify a directory with args.output"
-                    out_filename = args.output
-                visualized_output.save(out_filename)
-            else:
-                cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_NORMAL)
-                cv2.imshow(WINDOW_NAME, visualized_output.get_image()[:, :, ::-1])
-                if cv2.waitKey(0) == 27:
-                    break  # esc to quit
+                    print("Please specify --output")
 
 
 if __name__ == "__main__":
