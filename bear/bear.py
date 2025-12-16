@@ -2,20 +2,13 @@
 import argparse
 import glob
 import multiprocessing as mp
-import numpy as np
 import os
-import tempfile
-import time
-import warnings
 import tqdm
 
 from detectron2.config import get_cfg
 from detectron2.data.detection_utils import read_image
 
 from demo.predictor import VisualizationDemo
-
-# constants
-WINDOW_NAME = "COCO detections"
 
 
 def setup_cfg(args):
@@ -81,7 +74,6 @@ def main() -> None:
         for path in tqdm.tqdm(args.input, disable=not args.output):
             # use PIL, to be consistent with evaluation
             img = read_image(path, format="BGR")
-            start_time = time.time()
             predictions, visualized_output = bear.run_on_image(img)
             object_list = bear.metadata.get("thing_classes", None)
             for index in predictions["instances"].pred_classes:
